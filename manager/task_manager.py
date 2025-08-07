@@ -17,13 +17,12 @@ class TaskManager:
         return False
 
     def list_tasks(self, order_by="priority"):
-        if order_by == "priority":
-            return sorted(self.tasks, key=lambda t: t.priority)
-        elif order_by == "date":
-            return sorted(self.tasks, key=lambda t: t.created_at)
-        elif order_by == "completed":
-            return sorted(self.tasks, key=lambda t: t.completed)
-        return self.tasks
+        sort_keys = {
+            "priority": lambda t: t.priority,
+            "date": lambda t: t.created_at,
+            "completed": lambda t: t.completed
+        }
+        return sorted(self.tasks, key=sort_keys.get(order_by, lambda t: t.priority))
 
     def save(self, path="tasks.json"):
         save_tasks(self.tasks, path)
