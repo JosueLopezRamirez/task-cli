@@ -12,7 +12,7 @@
         "title": "pacho task",
         "priority": 4,
         "created_at": "2025-08-07T14:34:58.824627",
-        "completed": false,
+        "completed": true,
         "type": "Task"
     },
     {
@@ -38,5 +38,18 @@
         "created_at": "2025-08-07T19:38:21.272860",
         "completed": true,
         "type": "Task"
+    },
+    {
+        "id": "d0e1ae0c-9f24-470c-a97d-0f0aca41cd33",
+        "title": "new Task bebesita",
+        "priority": "2",
+        "created_at": "2025-08-07T19:38:21.272860",
+        "completed": true,
+        "type": "Task"
+    },
+    {
+        "title": "dickman",
+        "priority": "1",
+        "completed": true
     }
 ]

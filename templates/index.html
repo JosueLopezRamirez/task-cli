@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Task Manager</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: '#0ea5a4'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-gray-50 min-h-screen p-6">
+    <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-md p-6">
+        <h1 class="text-3xl font-bold text-brand mb-6">Task Manager</h1>
+
+        <form action="{{ url_for('add_task') }}" method="post" class="flex flex-col md:flex-row gap-3 mb-6">
+            <input type="text" name="title" placeholder="Task title" required
+                class="flex-1 rounded-lg border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-brand">
+            <select name="priority"
+                class="w-32 rounded-lg border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand">
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+            </select>
+            <button type="submit"
+                class="bg-brand text-white px-4 py-2 rounded-lg hover:bg-brand/90 transition-colors">
+                Add Task
+            </button>
+        </form>
+
+        <!-- Task Table -->
+        <div class="overflow-x-auto">
+            <table class="min-w-full table-auto border-collapse border border-gray-200">
+                <thead class="bg-gray-100">
+                    <tr>
+                        <th class="px-4 py-2 text-left border-b">Title</th>
+                        <th class="px-4 py-2 text-left border-b">Priority</th>
+                        <th class="px-4 py-2 text-left border-b">Completed</th>
+                        <th class="px-4 py-2 text-left border-b">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for task in tasks %}
+                    <tr class="hover:bg-gray-50 {% if task.completed %}opacity-70{% endif %}">
+                        <td class="px-4 py-2 border-b {{ 'line-through text-gray-500' if task.completed else '' }}">
+                            {{ task.title }}
+                        </td>
+                        <td class="px-4 py-2 border-b">{{ task.priority }}</td>
+                        <td class="px-4 py-2 border-b">{{ '✅' if task.completed else '❌' }}</td>
+                        <td class="px-4 py-2 border-b">
+                            <div class="flex gap-2">
+                                {% if not task.completed %}
+                                <a href="{{ url_for('complete_task', task_index=loop.index0) }}"
+                                    class="bg-green-100 text-green-800 px-3 py-1 rounded-lg text-sm hover:bg-green-200">
+                                    Mark Complete
+                                </a>
+                                {% endif %}
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+
+</html>
